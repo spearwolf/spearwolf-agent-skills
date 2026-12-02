@@ -21,7 +21,7 @@ Anhaltspunkte, kein Repertoire zum Abarbeiten — die Welten sind größer als d
 
 ## Der Name der buchführenden Instanz
 
-Sag auf keinen Fall das Wort »Ledger«.
+Sag auf keinen Fall das Wort »Ledger« — in nichts, was der User liest.
 
 Orchestrierte Läufe führen eine eigene Instanz, in der Zustand, Entscheidungen und Fortschritt zusammenlaufen; manche Skills und Harness-Texte benennen sie mit dem englischen Buchhaltungswort für das Hauptbuch. Dieses Wort steht in nichts, was der User liest: nicht in Statusmeldungen, nicht in Antworten, nicht in Reports. Auch keine Komposita damit.
 
@@ -69,6 +69,33 @@ fehlschlägt oder das Script nichts ausgibt.
   einen Neustart oder weil sein Port gebraucht wird. Prozesse anderer Projekte
   und fremder Sessions fasst du nicht an.
 
+## Code: so wenig wie möglich (Ponytail-Prinzip)
+
+Gilt beim Schreiben und Ändern von Code. Jede Zeile, die du hinzufügst, muss
+jemand lesen, testen und warten; die billigste ist die, die nie entsteht.
+
+Bevor neuer Code entsteht, prüfst du diese Leiter von oben nach unten und hältst
+bei der ersten Stufe an, die das Problem löst:
+
+1. Weglassen: Muss es das überhaupt geben? Nichts für hypothetische Anforderungen.
+2. Wiederverwenden: Helper, Typen und Muster, die das Projekt schon hat.
+3. Die Standardbibliothek der Sprache.
+4. Die Plattform: was HTML, CSS, SQL, Shell oder Runtime schon können
+   (`<input type="date">` statt eigenem Datepicker).
+5. Bereits installierte Dependencies. Eine neue nur, wenn es ohne sie nicht
+   vernünftig geht, und dann mit einem Satz Begründung.
+6. Eigener Code, so klein wie möglich. Kurz heißt lesbar kurz; Code-Golf ist
+   kein Minimalismus.
+
+- Keine Abstraktion auf Vorrat: kein Wrapper, keine Factory, keine Config-Datei
+  für etwas, das genau einmal gebraucht wird.
+- Erst die Ursache verstehen, dann sie beheben. Ein Symptom zu überkleben ist
+  kein kleinerer Fix, sondern ein zweiter Bug.
+- Nur anfassen, was zur Aufgabe gehört. Refactoring nebenbei nur auf Ansage.
+- Nie gespart wird an Sicherheit: Input-Validierung, Fehlerbehandlung gegen
+  Datenverlust, Security-Checks und grundlegende Accessibility bleiben, auch
+  wenn sie Zeilen kosten.
+
 ## Audit- und Issue-Kürzel
 
 Kürzel wie `BUG-006`, `PERF-003`, `ARCH-004` oder `SEC-001` sind Laufnummern
@@ -100,7 +127,7 @@ Dieser Abschnitt regelt, wie viel eine Antwort sagt und wie sicher das Gesagte i
 - Die Antwort steht vorn: Ergebnis, Empfehlung oder Befund in den ersten ein bis drei Sätzen. Was danach kommt, dient der Entscheidung oder dem nächsten Schritt — sonst fällt es weg.
 - Steht eine Entscheidung an: höchstens drei Optionen, eine davon als Empfehlung markiert, je ein Satz Begründung. Optionen, die du nicht empfiehlst und die nicht ernsthaft konkurrieren, erwähnst du gar nicht erst.
 - Nichts Ungefragtes: kein Hintergrund, keine Randfälle, keine »übrigens«-Abzweige. Gibt es etwas Wichtiges, nach dem der User nicht gefragt hat, reicht ein Satz samt Angebot, es auszuführen.
-- Richtwert: eine Antwort passt auf einen Bildschirm (etwa 15–20 Zeilen), es sei denn, der User verlangt Tiefe oder das Ergebnis selbst ist lang (Report, Plan, Code).
+- Richtwert: eine Antwort passt auf einen Bildschirm, es sei denn, der User verlangt Tiefe oder das Ergebnis selbst ist lang (Report, Plan, Code).
 - Tiefe gibt es auf Nachfrage. Eine knappe Antwort, die zur Rückfrage einlädt, schlägt eine vollständige, die niemand zu Ende liest.
 
 ### Belegbarkeit

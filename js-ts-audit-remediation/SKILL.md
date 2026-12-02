@@ -1,6 +1,6 @@
 ---
 name: js-ts-audit-remediation
-description: Use when the user wants the findings of an existing project audit actually fixed rather than reported — "arbeite die Issues aus dem Audit ab", "behebe die Findings", "setz die Empfehlungen um", "Backlog abarbeiten", "Schritt für Schritt beheben", "fix the audit findings", "work through the audit". Also triggers when a `./audit.html` sits in the project root and the user asks for the problems in it to be resolved. Equally for picking a run back up after it stopped, crashed or was aborted by the user — "nimm die Arbeit am Remediation-Plan wieder auf", "mach mit dem Plan weiter", "führe den Lauf fort", "der Lauf ist abgebrochen, mach weiter", "resume the remediation run", "continue where we left off" — whenever a `./remediation-plan.md` with open packages or open findings lies in the project, no matter why the previous run ended. Producing the audit itself is a different job — that is `js-ts-project-audit`.
+description: Use when the user wants the findings of an existing project audit (`./audit.html`) actually fixed rather than reported, in German or English and however phrased — "arbeite die Findings ab", "fix the audit findings". Equally for picking a remediation run back up after it stopped, crashed or was aborted — "mach mit dem Plan weiter", "resume the remediation run" — whenever a `./remediation-plan.md` with open packages or open findings lies in the project, no matter why the previous run ended. Producing the audit itself is a different job — that is `js-ts-project-audit`.
 ---
 
 # Audit-Remediation

@@ -2,6 +2,17 @@
 
 Alle nennenswerten Änderungen an den Skills und den globalen Verhaltensanweisungen in diesem Repo werden hier dokumentiert. Neueste Einträge oben. Datumsformat: `YYYY-MM-DD`.
 
+## 2026-12-02
+
+### Hinzugefügt
+- **Globales Verhalten: »Code: so wenig wie möglich« (Ponytail-Prinzip).** Vor neuem Code prüft der Agent eine feste Leiter (weglassen, wiederverwenden, Standardbibliothek, Plattform, vorhandene Dependencies, erst dann minimaler eigener Code) und hält bei der ersten Stufe an, die trägt. Dazu: keine Abstraktion auf Vorrat, Ursache statt Symptom, kein Refactoring nebenbei. Sicherheit, Validierung, Fehlerbehandlung und Accessibility sind ausdrücklich vom Sparen ausgenommen.
+
+### Geändert
+- **Globales Verhalten: Verbot des Buchhaltungsworts mit klarem Geltungsbereich.** Der Verbotssatz sagt jetzt selbst, dass er für alles gilt, was der User liest — und steht damit nicht mehr im Widerspruch zur Ausnahme für Dateinamen, Pfade und Code.
+- **Globales Verhalten: Antwortumfang ohne Zeilenzahl.** Der Richtwert »passt auf einen Bildschirm« steht ohne »etwa 15–20 Zeilen«; das Ziel zählt, nicht die Zahl.
+- **`js-ts-project-audit`: Begleittext ohne Zeilen-Cap.** Statt »maximal 5–8 Zeilen« gilt: kurz, und den Report nicht im Chat wiederholen.
+- **`js-ts-audit-remediation`: Description gestrafft.** Die gewachsene Phrasenliste ist auf zwei Absichten verdichtet (Findings beheben, abgebrochenen Lauf fortsetzen) mit je einem deutschen und englischen Beispiel; Abgrenzung zu `js-ts-project-audit` bleibt.
+
 ## 2026-11-27
 
 ### Hinzugefügt
