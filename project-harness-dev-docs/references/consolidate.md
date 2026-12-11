@@ -15,10 +15,12 @@ Nur lesen, nichts schreiben. Geprüft wird, was sich mechanisch feststellen läs
    grep -rnoE "\b(<K1>|<K2>|…) §[0-9.]+" docs ROADMAP.md      # Kürzel aus dem Index
    ```
 
+   Die Pfade `docs src tests` stehen für ein Ein-Paket-Projekt. Gesucht wird, wo Docs, Quelltext und Tests des Projekts tatsächlich liegen (im Monorepo etwa `packages/*/src`, `apps/`, `e2e/`) — ein Lauf über die falschen Verzeichnisse endet mit »ohne Fund« und sieht aus wie ein bestandener Check.
+
    Ohne Register im Index führt das Projekt seine Kürzel verstreut. Dann die Zuordnung aus den Kürzel-Köpfen der Dateien einsammeln, auf Kollisionen prüfen (ein Kürzel, zwei Dateien; eine Datei, zwei Kürzel) und das Register als Fund vorschlagen. Für die Kürzel selbst wird zusätzlich gemeldet:
 
    - ein Kürzel vor `§`, das nicht im Register steht oder in der Datei nirgends definiert ist;
-   - ein Kürzel in Code, Tests oder Commit-Messages statt des Dateinamens (`grep` mit demselben Muster über `src tests e2e`);
+   - ein Kürzel in Code, Tests oder Commit-Messages statt des Dateinamens (dasselbe Muster über Quelltext und Tests);
    - Kürzel-Köpfe in einzelnen Dateien, sobald ein Register existiert — sie sind Kopien;
    - abweichende Schreibweisen (`§5.3 MS`).
 

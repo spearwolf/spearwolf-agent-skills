@@ -2,6 +2,15 @@
 
 Alle nennenswerten Änderungen an den Skills und den globalen Verhaltensanweisungen in diesem Repo werden hier dokumentiert. Neueste Einträge oben. Datumsformat: `YYYY-MM-DD`.
 
+## 2026-12-11
+
+### Geändert
+- **`project-harness-dev-docs`: Orientierung nennt Ziel und Grund statt Kommandos.** Die vorgeschriebenen `grep`-Aufrufe für Gliederung, ADR-Suche und Verweis-Nachzug sind gestrichen, ebenso das Verbot, ein 2000-Zeilen-Proposal am Stück zu lesen. Es bleibt: die betroffenen Abschnitte lesen, weil der Rest Kontext kostet.
+- **`project-harness-dev-docs`: Drift-Check-Pfade sind Beispiele.** `docs src tests` gilt für ein Ein-Paket-Projekt; gesucht wird, wo das Projekt Docs, Quelltext und Tests tatsächlich hält. Ein Lauf über die falschen Verzeichnisse sähe sonst aus wie ein bestandener Check.
+- **`project-harness-dev-docs`: Läufe ohne Ansprechpartner.** Kann niemand antworten, wird aus jeder Rückfrage und Freigabe ein Eintrag in »Offene Entscheidungen« der Roadmap; der Agent baut weiter, was davon nicht abhängt. Solche Einträge darf er jetzt selbst anlegen.
+- **Globales Verhalten: Prüfpflicht eingegrenzt.** Per Tool-Call geklärt wird eine Vermutung nur noch, wenn sie eine Entscheidung oder den nächsten Schritt trägt; für Beiläufiges reicht die Kennzeichnung.
+- **Globales Verhalten: Verbot des Buchhaltungsworts steht nur noch einmal.** Verbotssatz und Geltungsbereich sind ein Satz, ohne »auf keinen Fall« und ohne die Wiederholung im Folgeabsatz.
+
 ## 2026-12-02
 
 ### Hinzugefügt

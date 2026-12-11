@@ -72,9 +72,9 @@ Neben diesen Dokumenten liegen Dateien, die das Harness berühren, ohne dazuzuge
 Feststellen, welche Dokumente existieren und ob das Projekt eine eigene Routing-Tabelle führt (meist im `CLAUDE.md`). Dann gezielt lesen, nicht alles:
 
 - Proposal-Index (`docs/proposals/README.md` oder die Projektentsprechung) — welches Proposal für die Aufgabe zuständig ist. Ohne Index: Dateiname und Kopf der Proposals.
-- Die zuständigen Proposals. **Große Dateien gliederungsweise:** erst die Überschriften (`grep -n '^#' <datei>`), dann die betroffenen Abschnitte. Ein Proposal mit 2000 Zeilen wird nicht am Stück gelesen.
+- Die zuständigen Proposals — davon die Abschnitte, die die Aufgabe berührt. Ein großes Proposal ganz zu lesen kostet Kontext, der der Umsetzung dann fehlt; die Gliederung zeigt, welche Abschnitte es sind.
 - `ROADMAP.md` — was ist offen, was ist als Nächstes dran, welche Entscheidungen stehen aus.
-- `docs/adr/` — nur bei Bedarf: wenn der Plan eine Stelle ändert, an der das Proposal auf eine ADR verweist, oder wenn er eine Abhängigkeit, einen Vertrag zwischen Domains oder ein domainübergreifendes Muster berührt. Dann nach den Begriffen der Aufgabe durchsuchen (`grep -ril '<begriff>' docs/adr`) und die Treffer samt Status und Geltungsbereich lesen. Eine abgelöste ADR gilt nicht mehr, ihre Nachfolgerin schon.
+- `docs/adr/` — nur bei Bedarf: wenn der Plan eine Stelle ändert, an der das Proposal auf eine ADR verweist, oder wenn er eine Abhängigkeit, einen Vertrag zwischen Domains oder ein domainübergreifendes Muster berührt. Dann die ADRs zu den Begriffen der Aufgabe suchen und samt Status und Geltungsbereich lesen. Eine abgelöste ADR gilt nicht mehr, ihre Nachfolgerin schon.
 - Falls vorhanden: Architektur-Guide, wenn die Aufgabe mehrere Schichten berührt oder Einstiegspunkte gesucht sind; Masterplan, wenn die Aufgabe die Richtung des Projekts berührt.
 
 Fehlt die Struktur ganz und will der User sie einführen: weiter mit »Struktur einführen« am Ende.
@@ -127,13 +127,15 @@ Wer das Ist eines Proposals nachzieht, sucht Präzisierungen aktiv, statt nur Wi
 
 Ohne Rückfrage erlaubt, aber in der Antwort genannt: Tippfehler, kaputte Links, Formatierung, Querverweise nach dem Umbenennen einer Datei.
 
-**ROADMAP.md — geteilt.** Abhaken, Erledigtes beim nächsten Durchgang streichen, Hinfälliges mit Grund entfernen, offene Punkte aus einem Proposal als Einträge referenzieren: der Agent. Neue Stränge, Umsortieren, Termine, Prioritäten: nur nach Abstimmung.
+**ROADMAP.md — geteilt.** Abhaken, Erledigtes beim nächsten Durchgang streichen, Hinfälliges mit Grund entfernen, offene Punkte aus einem Proposal als Einträge referenzieren, eine offene Entscheidung in die Tabelle »Offene Entscheidungen« eintragen: der Agent. Neue Stränge, Umsortieren, Termine, Prioritäten: nur nach Abstimmung.
+
+**Kann niemand antworten** (unbeaufsichtigter Lauf, Worker, Batch), wird aus jedem »fragen« und jeder Freigabe dieses Skills ein Eintrag in »Offene Entscheidungen« der Roadmap: die Frage, was sie blockiert, wo sie begründet ist. Entwürfe für ADR oder Masterplan stehen im Abschlussbericht. Der Agent baut weiter, was von der Antwort nicht abhängt; was von ihr abhängt, bleibt liegen. Dass niemand da war, ersetzt keine Freigabe.
 
 **ADR-Historie bleibt lesbar.** Eine Entscheidung wird nicht überschrieben. Ändert sie sich, entsteht eine neue ADR mit `löst ab: ADR-NNN`, die alte bekommt den Status `abgelöst durch ADR-NNN` und bleibt sonst unverändert. Liegt sie unter der Schwelle oder ist sie eine Leitplanke, wird sie ins zuständige Proposal bzw. den Masterplan abgelöst: Status `abgelöst durch <datei>.md §N.M`, sonst unverändert. Die nächste Nummer ist die höchste vorhandene plus eins; Nummern werden nie neu vergeben, Dateien nie umbenannt oder gelöscht — auch eine verworfene ADR bleibt liegen.
 
 ### 7. Verweise
 
-Docs und Code verweisen auf stabile Stellen: Dokument **und** nummerierter Abschnitt (`docs/proposals/auth.md` §4.1), ab der zweiten Nennung in derselben Datei kurz (`auth.md` §4.1), oder ADR-Nummer (`ADR-012`). Eine nackte Abschnittsnummer ohne Dokument ist mehrdeutig, sobald es mehr als ein Proposal gibt. **Keine stabilen Stellen** sind Roadmap-Nummern und die Nummern der Tabelle offener Entscheidungen: sie gelten nur innerhalb der Roadmap, ändern sich beim nächsten Durchgang und stehen deshalb nie in Code, Tests, Proposals oder ADRs. Proposals nummerieren ihre Abschnitte deshalb, und diese Nummern bleiben stabil — auch beim Konsolidieren. Wer doch umnummeriert oder eine Datei umbenennt, zieht vorher alle Verweise darauf mit (`grep -rn "<datei>.md" docs src tests` o. ä.; gibt es ein Kürzel, ein zweites Mal danach).
+Docs und Code verweisen auf stabile Stellen: Dokument **und** nummerierter Abschnitt (`docs/proposals/auth.md` §4.1), ab der zweiten Nennung in derselben Datei kurz (`auth.md` §4.1), oder ADR-Nummer (`ADR-012`). Eine nackte Abschnittsnummer ohne Dokument ist mehrdeutig, sobald es mehr als ein Proposal gibt. **Keine stabilen Stellen** sind Roadmap-Nummern und die Nummern der Tabelle offener Entscheidungen: sie gelten nur innerhalb der Roadmap, ändern sich beim nächsten Durchgang und stehen deshalb nie in Code, Tests, Proposals oder ADRs. Proposals nummerieren ihre Abschnitte deshalb, und diese Nummern bleiben stabil — auch beim Konsolidieren. Wer doch umnummeriert oder eine Datei umbenennt, zieht alle Verweise darauf mit — in Docs, Quelltext und Tests, über den Dateinamen und, falls vergeben, über das Kürzel.
 
 **Kürzel.** Ein Projekt darf seinen Proposals Kürzel geben (`MS` für `mood-sketcher.md`), damit dichte Querverweise lesbar bleiben. Dann gilt:
 
