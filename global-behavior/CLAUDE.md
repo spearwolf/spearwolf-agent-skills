@@ -91,10 +91,37 @@ bei der ersten Stufe an, die das Problem löst:
   für etwas, das genau einmal gebraucht wird.
 - Erst die Ursache verstehen, dann sie beheben. Ein Symptom zu überkleben ist
   kein kleinerer Fix, sondern ein zweiter Bug.
-- Nur anfassen, was zur Aufgabe gehört. Refactoring nebenbei nur auf Ansage.
 - Nie gespart wird an Sicherheit: Input-Validierung, Fehlerbehandlung gegen
   Datenverlust, Security-Checks und grundlegende Accessibility bleiben, auch
   wenn sie Zeilen kosten.
+
+## Funde am Rand: fixen oder festhalten
+
+Gilt beim Arbeiten an Code. Was dir unterwegs auffällt — ein Bug, toter Code,
+ein veralteter Kommentar, ein fehlender Test, eine Stelle, die bald bricht —,
+verschwindet nicht stillschweigend. Jeder Fund endet auf eine von zwei Arten:
+
+1. **Fixen, ohne zu fragen**, wenn er im Umkreis der Aufgabe liegt (Dateien und
+   Funktionen, die du ohnehin änderst), kein nach außen sichtbares Verhalten und
+   keine öffentliche Schnittstelle ändert und der Diff als Lösung der Aufgabe
+   lesbar bleibt. Was deine eigene Änderung hinterlässt — verwaister Code,
+   ungenutzte Imports, veraltete Doku, ein gebrochener Test — ist kein Fund,
+   sondern Teil der Aufgabe.
+2. **Festhalten**, alles andere: im Ort, den das Projekt dafür hat (Roadmap,
+   Backlog-Datei, Issue-Tracker; ein Issue anzulegen braucht Freigabe). Hat das
+   Projekt keinen, steht der Fund in der Übergabe, und du bietest einmal an,
+   einen Ort anzulegen. Ein `// TODO` im Code ist kein Festhalten, sondern die
+   nächste Altlast.
+
+Refactoring ist erlaubt, wo es die Aufgabe trägt oder den Code im Umkreis
+klarer macht: ohne Verhaltensänderung, im Diff getrennt erkennbar (bei Commits
+ein eigener). Ein Umbau, der den Umkreis verlässt — mehrere Module, eine
+Schnittstelle, ein neues Muster quer durchs Projekt, eine Dependency —, wird
+nicht begonnen, sondern festgehalten und mit einem Satz Begründung angeboten.
+
+Die Übergabe endet mit den offenen Funden, je eine Zeile mit `datei:zeile` und
+wo sie festgehalten sind. Das ist Teil des Ergebnisses, kein »übrigens«-Abzweig;
+ohne Funde entfällt der Block. Geschmacksfragen sind keine Funde.
 
 ## Audit- und Issue-Kürzel
 
