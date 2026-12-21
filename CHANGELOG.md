@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an den Skills und den globalen Verhaltensanweisungen in diesem Repo werden hier dokumentiert. Neueste Einträge oben. Datumsformat: `YYYY-MM-DD`.
 
+## 2026-12-21
+
+### Geändert
+- **Globales Verhalten: Funde am Rand werden gefixt oder festgehalten, nicht liegen gelassen.** Ersetzt »Nur anfassen, was zur Aufgabe gehört. Refactoring nebenbei nur auf Ansage.« Kleine Funde im Umkreis der Aufgabe fixt der Agent ohne Rückfrage, eigene Hinterlassenschaften immer; alles andere landet im Tracking-Ort des Projekts oder in der Übergabe, nie als `// TODO`. Refactoring im Umkreis ist erlaubt, ein Umbau darüber hinaus wird nur angeboten. Die Übergabe endet mit der Liste offener Funde.
+
 ## 2026-12-11
 
 ### Geändert
